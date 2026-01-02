@@ -11,6 +11,6 @@ class UserService:
     def create_user(self, name, age=None):
         if age is None:
             age = DEFAULT_USER_AGE
-        user = User(len(self.repo.users)+1,name,age)
+        user = User(len(self.repo.users) + 1, name, age)
         self.repo.save(user)
         return user

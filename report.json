@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total_issues": 8,
+    "critical": 0,
+    "high": 1,
+    "medium": 4,
+    "low": 3
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "app.py",
+      "line_numbers": [7, 10],
+      "original": "userService = UserService(AppConfig.DB_URL)\nuser = userService.create_user(\"alice\", 25)",
+      "updated": "user_service = UserService(AppConfig.DB_URL)\nuser = user_service.create_user(\"alice\", 25)",
+      "fix_explanation": "Rename variable to snake_case to follow PEP8 naming conventions and update usages."
+    },
+    {
+      "id": 2,
+      "file": "config.py",
+      "line_numbers": [2],
+      "original": "DB_URL=\"sqlite:///:memory:\"",
+      "updated": "DB_URL = \"sqlite:///:memory:\"",
+      "fix_explanation": "Add spaces around assignment operator for PEP8 compliance."
+    },
+    {
+      "id": 3,
+      "file": "constants.py",
+      "line_numbers": [2],
+      "original": "MAX_ORDER_AMOUNT=1000",
+      "updated": "MAX_ORDER_AMOUNT = 1000",
+      "fix_explanation": "Add spaces around assignment operator for consistent formatting."
+    },
+    {
+      "id": 4,
+      "file": "models/user.py",
+      "line_numbers": [3,5],
+      "original": "self.id=id\nself.age=age",
+      "updated": "self.id = id\nself.age = age",
+      "fix_explanation": "Add spaces around assignment operators inside the constructor."
+    },
+    {
+      "id": 5,
+      "file": "repositories/user_repo.py",
+      "line_numbers": [6,8,11],
+      "original": "self.users=[]\ndef save(self, user:User):\ndef find_by_id(self,id):",
+      "updated": "self.users = []\ndef save(self, user: User):\ndef find_by_id(self, id):",
+      "fix_explanation": "Fix spacing for list assignment, type annotation, and parameter list. Improves readability and PEP8 compliance."
+    },
+    {
+      "id": 6,
+      "file": "services/user_service.py",
+      "line_numbers": [14],
+      "original": "user = User(len(self.repo.users)+1,name,age)",
+      "updated": "user = User(len(self.repo.users) + 1, name, age)",
+      "fix_explanation": "Add spaces around operators and after commas when calling constructor."
+    },
+    {
+      "id": 7,
+      "file": "services/order_service.py",
+      "line_numbers": [14],
+      "original": "order=Order(len(self.repo.orders)+1,user_id,amount)",
+      "updated": "order = Order(len(self.repo.orders) + 1, user_id, amount)",
+      "fix_explanation": "Add spaces around operators and standardize assignment spacing."
+    },
+    {
+      "id": 8,
+      "file": "utils/helpers.py",
+      "line_numbers": [1],
+      "original": "def format_user_name(name:str)->str:",
+      "updated": "def format_user_name(name: str) -> str:",
+      "fix_explanation": "Add spaces in type annotations to conform to PEP8 formatting."
+    }
+  ]
+}
