@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "total_issues": 12,
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 10
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "app.py",
+      "line_numbers": [7, 10],
+      "original": "userService = UserService(AppConfig.DB_URL)",
+      "updated": "user_service = UserService(AppConfig.DB_URL)",
+      "fix_explanation": "Use snake_case for variable names (PEP8) and make variable usage consistent."
+    },
+    {
+      "id": 2,
+      "file": "config.py",
+      "line_numbers": [2],
+      "original": "DB_URL=\"sqlite:///:memory:\"",
+      "updated": "DB_URL = \"sqlite:///:memory:\"",
+      "fix_explanation": "Add spaces around '=' for consistency with PEP8."
+    },
+    {
+      "id": 3,
+      "file": "constants.py",
+      "line_numbers": [2],
+      "original": "MAX_ORDER_AMOUNT=1000",
+      "updated": "MAX_ORDER_AMOUNT = 1000",
+      "fix_explanation": "Add spaces around '=' (PEP8)."
+    },
+    {
+      "id": 4,
+      "file": "models/user.py",
+      "line_numbers": [2,3,5],
+      "original": "def __init__(self, id, name, age):\n        self.id=id\n        self.name = name\n        self.age=age",
+      "updated": "def __init__(self, id: int, name: str, age: int) -> None:\n        self.id = id\n        self.name = name\n        self.age = age",
+      "fix_explanation": "Fix spacing and add simple type hints for clarity."
+    },
+    {
+      "id": 5,
+      "file": "models/order.py",
+      "line_numbers": [2,3],
+      "original": "def __init__(self, id, user_id, amount):\n        self.id = id\n        self.user_id = user_id\n        self.amount = amount",
+      "updated": "def __init__(self, id: int, user_id: int, amount: float) -> None:\n        self.id = id\n        self.user_id = user_id\n        self.amount = amount",
+      "fix_explanation": "Add type hints and keep spacing consistent."
+    },
+    {
+      "id": 6,
+      "file": "repositories/user_repo.py",
+      "line_numbers": [1,6,8,11],
+      "original": "self.users=[]\n\n    def save(self, user:User):\n        self.users.append(user)\n\n    def find_by_id(self,id):\n        for u in self.users:\n            if u.id == id:\n                return u\n        return None",
+      "updated": "from typing import Optional\n...\n    def __init__(self) -> None:\n        self.users: list[User] = []\n\n    def save(self, user: User) -> None:\n        self.users.append(user)\n\n    def find_by_id(self, user_id: int) -> Optional[User]:\n        for u in self.users:\n            if u.id == user_id:\n                return u\n        return None",
+      "fix_explanation": "Add typing, fix spacing, and rename parameter `id` to `user_id` for clarity and to avoid shadowing builtin."
+    },
+    {
+      "id": 7,
+      "file": "repositories/order_repo.py",
+      "line_numbers": [5,8,11],
+      "original": "self.orders = []\n\n    def save(self, order: Order):\n        self.orders.append(order)\n\n    def find_all(self):\n        return self.orders",
+      "updated": "self.orders: list[Order] = []\n\n    def save(self, order: Order) -> None:\n        self.orders.append(order)\n\n    def find_all(self) -> list[Order]:\n        return self.orders",
+      "fix_explanation": "Add simple type annotations and keep spacing consistent."
+    },
+    {
+      "id": 8,
+      "file": "services/user_service.py",
+      "line_numbers": [7,11,14],
+      "original": "def __init__(self, db_url):\n        self.repo = UserRepository()\n        self.db_url = db_url\n\n    def create_user(self, name, age=None):\n        if age is None:\n            age = DEFAULT_USER_AGE\n        user = User(len(self.repo.users)+1,name,age)",
+      "updated": "def __init__(self, db_url: str) -> None:\n        self.repo = UserRepository()\n        self.db_url = db_url\n\n    def create_user(self, name: str, age: int | None = None) -> User:\n        if age is None:\n            age = DEFAULT_USER_AGE\n        user = User(len(self.repo.users) + 1, name, age)",
+      "fix_explanation": "Add type annotations and fix spacing in expressions and constructor call."
+    },
+    {
+      "id": 9,
+      "file": "services/order_service.py",
+      "line_numbers": [7,11,13,14],
+      "original": "def __init__(self, db_url):\n        self.repo = OrderRepository()\n        self.db_url = db_url\n\n    def create_order(self, user_id, amount):\n        if amount > MAX_ORDER_AMOUNT:\n            raise ValueError(\"amount too large\")\n        order=Order(len(self.repo.orders)+1,user_id,amount)",
+      "updated": "def __init__(self, db_url: str) -> None:\n        self.repo = OrderRepository()\n        self.db_url = db_url\n\n    def create_order(self, user_id: int, amount: float) -> Order:\n        if amount > MAX_ORDER_AMOUNT:\n            raise ValueError(\"Amount too large\")\n        order = Order(len(self.repo.orders) + 1, user_id, amount)",
+      "fix_explanation": "Add typing, fix spacing, and improve exception message capitalization."
+    },
+    {
+      "id": 10,
+      "file": "utils/helpers.py",
+      "line_numbers": [1,2],
+      "original": "def format_user_name(name:str)->str:\n    return name.strip().lower()",
+      "updated": "def format_user_name(name: str) -> str:\n    \"\"\"Normalize a user name to lowercase without surrounding whitespace.\"\"\"\n    return name.strip().lower()",
+      "fix_explanation": "Fix type-hint spacing and add a short docstring."
+    }
+  ]
+}

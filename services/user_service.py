@@ -4,13 +4,13 @@ from constants import DEFAULT_USER_AGE
 
 
 class UserService:
-    def __init__(self, db_url):
+    def __init__(self, db_url: str) -> None:
         self.repo = UserRepository()
         self.db_url = db_url
 
-    def create_user(self, name, age=None):
+    def create_user(self, name: str, age: int | None = None) -> User:
         if age is None:
             age = DEFAULT_USER_AGE
-        user = User(len(self.repo.users)+1,name,age)
+        user = User(len(self.repo.users) + 1, name, age)
         self.repo.save(user)
         return user
