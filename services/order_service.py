@@ -4,13 +4,13 @@ from constants import MAX_ORDER_AMOUNT
 
 
 class OrderService:
-    def __init__(self, db_url):
+    def __init__(self, db_url: str) -> None:
         self.repo = OrderRepository()
         self.db_url = db_url
 
-    def create_order(self, user_id, amount):
+    def create_order(self, user_id: int, amount: float) -> Order:
         if amount > MAX_ORDER_AMOUNT:
-            raise ValueError("amount too large")
-        order=Order(len(self.repo.orders)+1,user_id,amount)
+            raise ValueError("Amount too large")
+        order = Order(len(self.repo.orders) + 1, user_id, amount)
         self.repo.save(order)
         return order
