@@ -1,0 +1,12 @@
+[2026-01-02T05:33:34.968610Z] Running: cmd.exe /c run_test.bat
+.\auto_test.py:1:80: E501 line too long (96 > 79 characters)
+.\models\order.py:9:80: E501 line too long (83 > 79 characters)
+.\tests\test_style.py:7:80: E501 line too long (95 > 79 characters)
+
+[2026-01-02T05:33:34.968610Z] TEST FAILED (exit_code=1)
+[2026-01-02T05:36:08.506490Z] Running: cmd.exe /c run_test.bat
+...                                                                      [100%]
+3 passed in 1.22s
+All tests completed successfully.
+
+[2026-01-02T05:36:08.506490Z] TEST PASSED
