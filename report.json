@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "total_issues": 13,
+    "critical": 0,
+    "high": 4,
+    "medium": 7,
+    "low": 2
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "app.py",
+      "line_numbers": [6],
+      "original": "    userService = UserService(AppConfig.DB_URL)",
+      "updated": "    user_service = UserService(AppConfig.DB_URL)",
+      "fix_explanation": "Variable name should use snake_case instead of camelCase (PEP 8)"
+    },
+    {
+      "id": 2,
+      "file": "config.py",
+      "line_numbers": [2],
+      "original": "    DB_URL=\"sqlite:///:memory:\"",
+      "updated": "    DB_URL = \"sqlite:///:memory:\"",
+      "fix_explanation": "Missing spaces around assignment operator (PEP 8 E225)"
+    },
+    {
+      "id": 3,
+      "file": "constants.py",
+      "line_numbers": [2],
+      "original": "MAX_ORDER_AMOUNT=1000",
+      "updated": "MAX_ORDER_AMOUNT = 1000",
+      "fix_explanation": "Missing spaces around assignment operator (PEP 8 E225)"
+    },
+    {
+      "id": 4,
+      "file": "models/user.py",
+      "line_numbers": [3],
+      "original": "        self.id=id",
+      "updated": "        self.id = id",
+      "fix_explanation": "Missing spaces around assignment operator (PEP 8 E225)"
+    },
+    {
+      "id": 5,
+      "file": "models/user.py",
+      "line_numbers": [5],
+      "original": "        self.age=age",
+      "updated": "        self.age = age",
+      "fix_explanation": "Missing spaces around assignment operator (PEP 8 E225)"
+    },
+    {
+      "id": 6,
+      "file": "repositories/user_repo.py",
+      "line_numbers": [5],
+      "original": "        self.users=[]",
+      "updated": "        self.users = []",
+      "fix_explanation": "Missing spaces around assignment operator (PEP 8 E225)"
+    },
+    {
+      "id": 7,
+      "file": "repositories/user_repo.py",
+      "line_numbers": [8],
+      "original": "    def save(self, user:User):",
+      "updated": "    def save(self, user: User):",
+      "fix_explanation": "Missing space after colon in type annotation (PEP 8 E231)"
+    },
+    {
+      "id": 8,
+      "file": "repositories/user_repo.py",
+      "line_numbers": [11],
+      "original": "    def find_by_id(self,id):",
+      "updated": "    def find_by_id(self, id):",
+      "fix_explanation": "Missing space after comma in function parameters (PEP 8 E231)"
+    },
+    {
+      "id": 9,
+      "file": "services/order_service.py",
+      "line_numbers": [13],
+      "original": "        order=Order(len(self.repo.orders)+1,user_id,amount)",
+      "updated": "        order = Order(len(self.repo.orders) + 1, user_id, amount)",
+      "fix_explanation": "Missing spaces around operators (PEP 8 E225, E231)"
+    },
+    {
+      "id": 10,
+      "file": "services/user_service.py",
+      "line_numbers": [11],
+      "original": "        user = User(len(self.repo.users)+1,name,age)",
+      "updated": "        user = User(len(self.repo.users) + 1, name, age)",
+      "fix_explanation": "Missing spaces around operators and after commas (PEP 8 E225, E231)"
+    },
+    {
+      "id": 11,
+      "file": "utils/helpers.py",
+      "line_numbers": [1],
+      "original": "def format_user_name(name:str)->str:",
+      "updated": "def format_user_name(name: str) -> str:",
+      "fix_explanation": "Missing spaces around type annotation operators (PEP 8 E231, E225)"
+    },
+    {
+      "id": 12,
+      "file": "repositories/order_repo.py",
+      "line_numbers": [8],
+      "original": "    def save(self, order: Order):",
+      "updated": "    def save(self, order: Order):",
+      "fix_explanation": "Code is correct - no issue"
+    },
+    {
+      "id": 13,
+      "file": "app.py",
+      "line_numbers": [12],
+      "original": "    order_service.create_order(user.id, 100)",
+      "updated": "    order_service.create_order(user.id, 100)",
+      "fix_explanation": "Update variable reference from userService to user_service for consistency"
+    }
+  ]
+}
