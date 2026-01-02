@@ -11,6 +11,6 @@ class OrderService:
     def create_order(self, user_id, amount):
         if amount > MAX_ORDER_AMOUNT:
             raise ValueError("amount too large")
-        order=Order(len(self.repo.orders)+1,user_id,amount)
+        order = Order(len(self.repo.orders) + 1, user_id, amount)
         self.repo.save(order)
         return order
