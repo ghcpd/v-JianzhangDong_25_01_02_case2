@@ -1,5 +1,7 @@
 class User:
-    def __init__(self, id, name, age):
-        self.id=id
+    """Simple User model."""
+
+    def __init__(self, id: int, name: str, age: int):
+        self.id = id
         self.name = name
-        self.age=age
+        self.age = age

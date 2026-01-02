@@ -4,10 +4,10 @@ from config import AppConfig
 
 
 def main():
-    userService = UserService(AppConfig.DB_URL)
+    user_service = UserService(AppConfig.DB_URL)
     order_service = OrderService(AppConfig.DB_URL)
 
-    user = userService.create_user("alice", 25)
+    user = user_service.create_user("alice", 25)
     order_service.create_order(user.id, 100)
 
     print("Done")
