@@ -1,2 +1,2 @@
 class AppConfig:
-    DB_URL="sqlite:///:memory:"
+    DB_URL = "sqlite:///:memory:"
