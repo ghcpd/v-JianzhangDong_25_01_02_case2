@@ -1,0 +1,224 @@
+You are an experienced software engineer with good coding practices. Your task is to identify all code style/linting issues present in the Python files in the current workspace, fix them, generate comprehensive testing infrastructure, and verify all fixes are working correctly.
+
+## Role & Objective
+
+Act as a senior software engineer to perform a complete code quality audit and remediation workflow, including automated testing setup and verification.
+
+## Step-by-Step Instructions
+
+### 1. Code Analysis & Issue Identification
+
+Analyze all Python files in the workspace to identify code style and linting issues according to PEP 8 and common Python best practices. Create a structured JSON report file named `report.json` with the following exact format:
+
+```json
+{
+  "summary": {
+    "total_issues": <integer>,
+    "critical": <integer>,
+    "high": <integer>,
+    "medium": <integer>,
+    "low": <integer>
+  },
+  "details": [
+    {
+      "id": <integer>,
+      "file": "filename.py",
+      "line_numbers": [<list of integers>],
+      "original": "<exact original code string>",
+      "updated": "<corrected code string>",
+      "fix_explanation": "<detailed explanation of the fix>"
+    }
+  ]
+}
+```
+
+Each issue must include:
+- Unique numeric ID
+- Full file path
+- Affected line numbers
+- Original problematic code
+- Corrected version
+- Clear explanation of what was fixed and why
+
+Categorize issues by severity:
+- **Critical**: Syntax errors, major convention violations
+- **High**: Naming convention violations (PEP 8)
+- **Medium**: Spacing, formatting issues
+- **Low**: Minor style inconsistencies
+
+### 2. Fix All Code Style/Linting Issues
+
+Apply all fixes identified in step 1 to the actual Python files. Ensure all changes:
+- Follow PEP 8 style guidelines
+- Use snake_case for variables and functions
+- Use proper spacing around operators
+- Have consistent indentation
+- Follow proper import formatting
+
+### 3. Generate Environment Replication Scripts
+
+Create the following files for cross-platform environment setup:
+
+**requirements.txt**:
+- Include all necessary linting tools: pylint, flake8, black, isort
+- Include testing framework: pytest
+- List all project dependencies
+
+**Dockerfile**:
+- Base image: Python 3.x
+- Install all dependencies from requirements.txt
+- Set up working directory
+- Define appropriate entry point
+
+**setup.sh** (Linux/macOS):
+- Create virtual environment
+- Activate environment
+- Install dependencies from requirements.txt
+- Make script executable
+- Include error handling
+
+### 4. Create Test Execution Scripts
+
+**run_test.sh** (Linux/macOS):
+- Execute pylint on all Python files
+- Execute flake8 on all Python files
+- Execute black --check on all Python files
+- Execute isort --check on all Python files
+- Execute pytest (if tests exist)
+- Exit with appropriate status code (0 for success, non-zero for failure)
+- Make script executable
+
+**run_test.bat** (Windows):
+- Same functionality as run_test.sh but in Windows batch format
+- Execute all linting tools
+- Provide clear output for each tool
+- Exit with appropriate status code
+
+### 5. Implement Automatic Test Execution Script
+
+Create `auto_test.py` with the following functionality:
+
+**Environment Detection**:
+- Detect current OS (Windows/Linux/macOS)
+- Detect if running inside Docker container
+- Select appropriate test script based on environment
+
+**Test Execution**:
+- Run run_test.sh on Linux/macOS
+- Run run_test.bat on Windows
+- Capture all output (stdout and stderr)
+
+**Logging**:
+- Create logs/ directory if it doesn't exist
+- Write all output to logs/test_run.log
+- Include timestamp at start of log
+- Include final status line: "TEST PASSED" or "TEST FAILED"
+- Determine pass/fail based on actual test script exit codes
+
+**Exit Codes**:
+- Exit with 0 if all tests pass
+- Exit with non-zero if any test fails
+- Make suitable for CI/CD pipelines
+
+### 6. Generate Comprehensive Documentation
+
+Create `README.md` file containing:
+
+**Overview Section**:
+- Brief project description
+- Purpose of each generated file
+- List all created files with their roles
+
+**Setup Instructions**:
+- Prerequisites (Python version, pip)
+- Linux/macOS setup steps using setup.sh
+- Windows setup steps
+- Docker setup steps using Dockerfile
+
+**Test Execution Guide**:
+- How to run run_test.sh (Linux/macOS)
+- How to run run_test.bat (Windows)
+- How to use auto_test.py for automatic platform detection
+- Expected output format
+
+**Log Interpretation**:
+- Location of logs/test_run.log
+- How to read the log file
+- Meaning of TEST PASSED status
+- Meaning of TEST FAILED status
+- Troubleshooting common issues
+
+**Project Structure**:
+- Visual representation of directory layout
+- Description of each directory/file purpose
+
+### 7. Verification Step
+
+After creating all files and fixing all issues, execute `auto_test.py` to verify:
+- All linting issues have been properly fixed
+- All test scripts work correctly
+- Logging is functioning as expected
+- Final status correctly reflects test results
+
+## Output Specification
+
+### Files to Create/Modify:
+
+1. **report.json** - JSON file with all identified issues
+2. **Fixed Python files** - All original Python files with linting issues corrected
+3. **requirements.txt** - Python dependencies list
+4. **Dockerfile** - Container configuration
+5. **setup.sh** - Linux/macOS setup script (executable)
+6. **run_test.sh** - Linux/macOS test script (executable)
+7. **run_test.bat** - Windows test script
+8. **auto_test.py** - Cross-platform automatic test runner
+9. **README.md** - Comprehensive documentation
+10. **logs/** - Directory for test logs
+
+### Required Log Output Format:
+
+```
+[TIMESTAMP] Starting tests...
+[Tool outputs...]
+Final Status: TEST PASSED
+```
+
+OR
+
+```
+[TIMESTAMP] Starting tests...
+[Tool outputs...]
+Final Status: TEST FAILED
+```
+
+## Constraints & Preferences
+
+- **Python Version**: Compatible with Python 3.7+
+- **Style Standard**: Strictly follow PEP 8
+- **Code Quality**: All linting tools must pass without errors
+- **Cross-Platform**: Scripts must work on Windows, Linux, and macOS
+- **Atomicity**: Complete all tasks in a single execution
+- **Error Handling**: All scripts must include proper error handling
+- **Documentation**: README must be clear and beginner-friendly
+- **Verification**: Must actually execute auto_test.py to confirm all fixes work
+
+## Quality Gates
+
+Before completion, verify:
+1. ✓ report.json exists and contains all identified issues
+2. ✓ All Python files have been fixed and no linting errors remain
+3. ✓ All required scripts and files have been created
+4. ✓ auto_test.py successfully detects the environment
+5. ✓ auto_test.py runs the appropriate test script
+6. ✓ logs/test_run.log contains timestamped output with final status
+7. ✓ Final status correctly reflects whether tests passed or failed
+8. ✓ All created scripts are executable (where applicable)
+9. ✓ README.md provides complete and clear instructions
+
+## Critical Requirements
+
+- Execute auto_test.py after creating it to verify all fixes are complete
+- Ensure the final test execution shows "TEST PASSED" status
+- All tasks must be completed in this single interaction
+- No placeholders or "to be continued" steps
+- All files must be fully functional and ready to use
